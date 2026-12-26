@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* The palette of the J.V.E.C. mark: its brick red (#a13024), warm ivory neutrals and a deep oxblood. */
+  :root {
+    --background: 30 20% 97%;
+    --foreground: 10 16% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 10 16% 13%;
+    --primary: 6 63% 39%;
+    --primary-hover: 6 67% 31%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 28 16% 93%;
+    --secondary-foreground: 10 20% 20%;
+    --muted: 28 18% 95%;
+    --muted-foreground: 12 8% 39%;
+    --accent: 10 56% 96%;
+    --accent-foreground: 6 66% 31%;
+    /* Cooler and darker than the brand red, and drawn as an outline, so danger never reads as the main action. */
+    --destructive: 345 78% 35%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 155 56% 24%;
+    --success-foreground: 0 0% 100%;
+    --warning: 33 86% 30%;
+    --warning-foreground: 0 0% 100%;
+    --border: 24 17% 89%;
+    --input: 22 12% 81%;
+    --ring: 6 63% 46%;
+    --sidebar: 7 36% 10%;
+    --sidebar-foreground: 20 20% 79%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-sm leading-normal text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.011em;
+  }
+
+  h1 {
+    @apply font-display;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    @apply size-4 shrink-0 cursor-pointer rounded accent-primary disabled:cursor-not-allowed;
+  }
+
+  input[type='file'] {
+    @apply max-w-full cursor-pointer text-[13px] text-muted-foreground;
+  }
+
+  input[type='file']::file-selector-button {
+    @apply mr-3 cursor-pointer rounded-md border border-solid border-input bg-card px-3 py-1.5 text-[13px] font-semibold text-foreground transition-colors hover:bg-muted;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer components {
+  /* Inputs, selects and text areas look the same everywhere. */
+  .field {
+    @apply w-full rounded-lg border border-input bg-card px-3 text-sm font-normal text-foreground shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/70 hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/15 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-destructive/15;
+  }
+
+  .field-label {
+    @apply text-[13px] font-medium text-foreground;
+  }
+
+  /* One table style for registers, dashboards and printouts. */
+  .data-table {
+    @apply w-full text-left text-[13px] tabular-nums;
+  }
+
+  .data-table thead th {
+    @apply whitespace-nowrap border-b bg-muted/60 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+
+  .data-table tbody td,
+  .data-table tbody th {
+    @apply whitespace-nowrap border-b border-border/70 px-4 py-3 align-middle;
+  }
+
+  /* One record, one line: a wide table scrolls sideways inside its frame instead of growing taller. */
+  .data-table tbody .flex-wrap {
+    flex-wrap: nowrap;
+  }
+
+  .data-table tbody tr {
+    @apply transition-colors duration-100 hover:bg-accent/50;
+  }
+
+  .data-table tbody tr:last-child > * {
+    @apply border-b-0;
+  }
+
+  /* A table inside a card with padding: framed, so the header band has edges. */
+  .table-frame {
+    @apply overflow-x-auto rounded-lg border;
+  }
+
+  .text-link {
+    @apply rounded-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+  }
+
+  /* A clickable card: lifts a little under the pointer. */
+  .tile-link {
+    @apply rounded-xl border bg-card shadow-card transition-[box-shadow,border-color,translate] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+}
+
+/* The calendar, in the company colours. */
+.rdp-root {
+  --rdp-accent-color: hsl(var(--primary));
+  --rdp-accent-background-color: hsl(var(--accent));
+  --rdp-today-color: hsl(var(--primary));
+  --rdp-day-height: 2.25rem;
+  --rdp-day-width: 2.25rem;
+  --rdp-day_button-height: 2.125rem;
+  --rdp-day_button-width: 2.125rem;
+  --rdp-nav_button-height: 2rem;
+  --rdp-nav_button-width: 2rem;
+  --rdp-selected-border: 2px solid hsl(var(--primary));
+}
+.rdp-selected .rdp-day_button {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: 600;
+}
+.rdp-day_button:hover {
+  background: hsl(var(--accent));
+}
+.rdp-selected .rdp-day_button:hover {
+  background: hsl(var(--primary-hover));
+}
+.rdp-selected {
+  font-size: inherit;
+}
+
+/* Hindi: spacing between letters breaks the headline of Devanagari, and its marks need more height. */
+:lang(hi) * {
+  letter-spacing: normal !important;
+}
+:lang(hi) body {
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+  .animate-rise,
+  .animate-fade,
+  .animate-grow,
+  .animate-drawer {
+    animation: none !important;
+  }
+}
+
+@media print {
+  /* With a print dialog open only the dialog prints; otherwise the page prints without its menus. */
+  body { background: #fff !important; }
+  body:has(.print-area) > *:not(.print-area) { display: none !important; }
+  .print-area { position: static !important; transform: none !important; max-height: none !important; max-width: none !important; width: 100% !important; border: 0 !important; box-shadow: none !important; animation: none !important; }
+  .no-print, header.sticky, aside, nav[aria-label="Breadcrumb"] { display: none !important; }
+  #content { max-width: none !important; padding: 0 !important; }
+  .md\:grid { display: block !important; }
+  .animate-rise { animation: none !important; }
+  .data-table thead th, .data-table tbody td { padding: 4px 6px !important; white-space: normal !important; }
+  .data-table tbody .flex-wrap { flex-wrap: wrap; }
+}
+
+/* On a phone the date and time picker is a sheet from the bottom edge, not a box beside the field. */
+@media (max-width: 639px) {
+  [data-radix-popper-content-wrapper]:has(.date-sheet) {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+  }
+  .date-sheet {
+    width: 100vw;
+    max-width: 100vw !important;
+    max-height: 92vh !important;
+    border-radius: 1rem 1rem 0 0;
+  }
+}
